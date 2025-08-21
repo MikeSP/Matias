@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: The Time Guardian's Week Adventure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #FFD166;
+            z-index: 0;
+        }
+        .flow-arrow.down {
+            height: 2rem;
+            left: 50%;
+            bottom: -2rem;
+            transform: translateX(-50%);
+        }
+        .flow-arrow.down::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 12px;
+            height: 12px;
+            border-bottom: 2px solid #FFD166;
+            border-right: 2px solid #FFD166;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-[#073B4C]">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#118AB2] uppercase tracking-wider">The Time Guardian's</h1>
+            <h2 class="text-3xl md:text-5xl font-bold text-[#06D6A0]">Week Adventure</h2>
+            <p class="mt-4 text-lg max-w-3xl mx-auto">A visual breakdown of an engaging and interactive school project designed to teach 2nd graders the days of the week in English.</p>
+        </header>
+
+        <main>
+            <section id="overview" class="mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-4 text-[#118AB2]">Project at a Glance</h3>
+                        <p class="text-base mb-6">This project combines multiple creative activities to ensure a comprehensive and fun learning experience. The structure is balanced across six key hands-on components.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="projectBreakdownChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-8">
+                         <div class="bg-white rounded-lg shadow-lg p-8 flex items-center justify-center gap-6">
+                            <span class="text-7xl font-black text-[#FF6B6B]">7</span>
+                            <p class="text-2xl font-bold">Days to Master</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-8 flex items-center justify-center gap-6">
+                            <span class="text-7xl font-black text-[#FFD166]">6</span>
+                            <p class="text-2xl font-bold">Creative Activities</p>
+                        </div>
+                         <div class="bg-white rounded-lg shadow-lg p-8 flex items-center justify-center gap-6">
+                            <span class="text-7xl font-black text-[#06D6A0]">1</span>
+                            <p class="text-2xl font-bold">Awesome Presentation</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="components" class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-8 text-[#118AB2]">The 6 Core Components</h3>
+                <p class="text-center max-w-3xl mx-auto mb-10">Each component is designed to engage a different aspect of learning, from artistic expression to logical sequencing and public speaking.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">👕</span>
+                        <h4 class="text-xl font-bold mb-2">The Costume</h4>
+                        <p>The student becomes the "Time Guardian," a central character that builds confidence and makes the presentation a performance.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">🎡</span>
+                        <h4 class="text-xl font-bold mb-2">The Magic Wheel</h4>
+                        <p>A colorful, interactive model that serves as the visual centerpiece, helping to introduce each day of the week randomly and engagingly.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">🎭</span>
+                        <h4 class="text-xl font-bold mb-2">The Day Puppets</h4>
+                        <p>Seven unique puppet characters, one for each day, give personality to the week and make abstract concepts concrete and memorable.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">🚂</span>
+                        <h4 class="text-xl font-bold mb-2">The Week Train</h4>
+                        <p>A live, collaborative timeline where students work together to physically represent the sequence of the days, promoting teamwork.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">🎲</span>
+                        <h4 class="text-xl font-bold mb-2">Interactive Games</h4>
+                        <p>Memory and domino games reinforce learning through play, helping to solidify the order and names of the days in a low-pressure setting.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <span class="text-6xl mb-4 block">🌸</span>
+                        <h4 class="text-xl font-bold mb-2">The Time Flower</h4>
+                        <p>A simple science experiment that visually demonstrates the passage of time over a week, connecting the concept to the natural world.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="puppets" class="mb-16 bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-3xl font-bold text-center mb-2 text-[#118AB2]">Meet the Spirits of the Week</h3>
+                <p class="text-center max-w-3xl mx-auto mb-8">To make learning more relatable, each day is personified as a puppet with a distinct personality. This chart visualizes their "energy level" throughout the week, creating a narrative arc from the sleepy start of Monday to the celebratory peak of Friday.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="puppetEnergyChart"></canvas>
+                </div>
+            </section>
+
+            <section id="flow" class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-2 text-[#118AB2]">The Presentation Flow</h3>
+                <p class="text-center max-w-3xl mx-auto mb-10">A clear, step-by-step script ensures the student can present with confidence. This flow chart illustrates the logical progression of the presentation, from a captivating introduction to a memorable conclusion.</p>
+                <div class="relative flex flex-col items-center space-y-8">
+                    <div class="relative z-10 bg-[#118AB2] text-white rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">1. Introduction</h4>
+                        <p class="text-sm">Dress as the Time Guardian</p>
+                        <div class="flow-arrow down"></div>
+                    </div>
+                    <div class="relative z-10 bg-[#06D6A0] text-white rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">2. Main Presentation</h4>
+                        <p class="text-sm">Use the Magic Wheel & Puppets</p>
+                        <div class="flow-arrow down"></div>
+                    </div>
+                    <div class="relative z-10 bg-[#FFD166] text-[#073B4C] rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">3. Order Demonstration</h4>
+                        <p class="text-sm">Assemble the "Week Train"</p>
+                        <div class="flow-arrow down"></div>
+                    </div>
+                    <div class="relative z-10 bg-[#FF6B6B] text-white rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">4. Audience Interaction</h4>
+                        <p class="text-sm">Play the Memory Game</p>
+                        <div class="flow-arrow down"></div>
+                    </div>
+                    <div class="relative z-10 bg-[#073B4C] text-white rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">5. Grand Finale</h4>
+                        <p class="text-sm">Reveal the Time Flower experiment</p>
+                        <div class="flow-arrow down"></div>
+                    </div>
+                    <div class="relative z-10 bg-gray-500 text-white rounded-lg shadow-lg p-4 w-64 text-center">
+                        <h4 class="font-bold">6. Conclusion</h4>
+                        <p class="text-sm">Take a bow!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="learning" class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                 <h3 class="text-3xl font-bold text-center mb-2 text-[#118AB2]">Holistic Learning Outcomes</h3>
+                <p class="text-center max-w-3xl mx-auto mb-8">The project is designed to develop a wide range of skills beyond simple memorization. This radar chart shows how the different activities contribute to key developmental areas, ensuring a well-rounded educational experience.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="learningOutcomesChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 py-6 border-t border-gray-300">
+            <p class="text-gray-600">This infographic demonstrates a multi-faceted approach to primary education, turning a simple topic into an unforgettable adventure in learning.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const energeticPlayfulPalette = {
+            red: '#FF6B6B',
+            yellow: '#FFD166',
+            green: '#06D6A0',
+            blue: '#118AB2',
+            darkBlue: '#073B4C',
+            white: '#FFFFFF'
+        };
+
+        function wrapText(text, maxLength) {
+            if (text.length <= maxLength) {
+                return text;
+            }
+            const words = text.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        }
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: energeticPlayfulPalette.darkBlue,
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: energeticPlayfulPalette.darkBlue,
+                    titleFont: {
+                        size: 14,
+                        family: "'Inter', sans-serif"
+                    },
+                    bodyFont: {
+                        size: 12,
+                        family: "'Inter', sans-serif"
+                    }
+                }
+            }
+        };
+
+        const projectBreakdownCtx = document.getElementById('projectBreakdownChart').getContext('2d');
+        new Chart(projectBreakdownCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Costume', 'Magic Wheel', 'Puppets', 'Week Train', 'Games', 'Experiment'],
+                datasets: [{
+                    label: 'Project Components',
+                    data: [1, 1, 1, 1, 1, 1],
+                    backgroundColor: [
+                        energeticPlayfulPalette.red,
+                        energeticPlayfulPalette.yellow,
+                        energeticPlayfulPalette.green,
+                        energeticPlayfulPalette.blue,
+                        '#4ECDC4',
+                        '#F9C80E'
+                    ],
+                    borderColor: energeticPlayfulPalette.white,
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                plugins: {
+                    ...defaultChartOptions.plugins,
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                           ...defaultChartOptions.plugins.legend.labels
+                        }
+                    }
+                }
+            }
+        });
+
+        const puppetEnergyCtx = document.getElementById('puppetEnergyChart').getContext('2d');
+        new Chart(puppetEnergyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                datasets: [{
+                    label: 'Puppet Energy Level',
+                    data: [3, 6, 7, 8, 10, 9, 5],
+                    backgroundColor: [
+                        energeticPlayfulPalette.blue,
+                        energeticPlayfulPalette.red,
+                        energeticPlayfulPalette.yellow,
+                        energeticPlayfulPalette.green,
+                        '#F9844A',
+                        '#90BE6D',
+                        '#43AA8B'
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e0e0e0'
+                        },
+                        ticks: {
+                            color: energeticPlayfulPalette.darkBlue
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: energeticPlayfulPalette.darkBlue
+                        }
+                    }
+                },
+                plugins: {
+                    ...defaultChartOptions.plugins,
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        const learningOutcomesCtx = document.getElementById('learningOutcomesChart').getContext('2d');
+        const radarLabels = [
+            'Creativity',
+            'Memorization',
+            wrapText('Public Speaking', 16),
+            'Teamwork',
+            wrapText('Scientific Observation', 16),
+            wrapText('Logical Sequencing', 16)
+        ];
+        new Chart(learningOutcomesCtx, {
+            type: 'radar',
+            data: {
+                labels: radarLabels,
+                datasets: [
+                {
+                    label: 'Puppets & Costume',
+                    data: [9, 6, 8, 2, 1, 3],
+                    backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                    borderColor: energeticPlayfulPalette.red,
+                    pointBackgroundColor: energeticPlayfulPalette.red,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: energeticPlayfulPalette.red
+                },
+                {
+                    label: 'Games & Train',
+                    data: [4, 9, 5, 9, 2, 9],
+                    backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                    borderColor: energeticPlayfulPalette.green,
+                    pointBackgroundColor: energeticPlayfulPalette.green,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: energeticPlayfulPalette.green
+                },
+                {
+                    label: 'Experiment',
+                    data: [5, 4, 6, 3, 10, 7],
+                    backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                    borderColor: energeticPlayfulPalette.blue,
+                    pointBackgroundColor: energeticPlayfulPalette.blue,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: energeticPlayfulPalette.blue
+                }
+                ]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: '#e0e0e0'
+                        },
+                        grid: {
+                            color: '#e0e0e0'
+                        },
+                        pointLabels: {
+                            color: energeticPlayfulPalette.darkBlue,
+                            font: {
+                                size: 12,
+                                family: "'Inter', sans-serif"
+                            }
+                        },
+                        ticks: {
+                            backdropColor: 'rgba(255, 255, 255, 0.75)',
+                            color: energeticPlayfulPalette.darkBlue
+                        }
+                    }
+                },
+                 plugins: {
+                    ...defaultChartOptions.plugins,
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                           ...defaultChartOptions.plugins.legend.labels
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
