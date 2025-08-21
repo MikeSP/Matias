@@ -120,9 +120,9 @@
                         <p>Memory and domino games reinforce learning through play, helping to solidify the order and names of the days in a low-pressure setting.</p>
                     </div>
                     <div class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                        <span class="text-6xl mb-4 block">🌸</span>
-                        <h4 class="text-xl font-bold mb-2">The Time Flower</h4>
-                        <p>A simple science experiment that visually demonstrates the passage of time over a week, connecting the concept to the natural world.</p>
+                        <span class="text-6xl mb-4 block">🧪</span>
+                        <h4 class="text-xl font-bold mb-2">The Magic Clock Experiment</h4>
+                        <p>A quick, magical science experiment where a clear liquid suddenly changes color, visually representing the end of one day and the beginning of the next.</p>
                     </div>
                 </div>
             </section>
@@ -161,7 +161,7 @@
                     </div>
                     <div class="relative z-10 bg-[#073B4C] text-white rounded-lg shadow-lg p-4 w-64 text-center">
                         <h4 class="font-bold">5. Grand Finale</h4>
-                        <p class="text-sm">Reveal the Time Flower experiment</p>
+                        <p class="text-sm">Perform the Magic Clock experiment</p>
                         <div class="flow-arrow down"></div>
                     </div>
                     <div class="relative z-10 bg-gray-500 text-white rounded-lg shadow-lg p-4 w-64 text-center">
@@ -373,7 +373,7 @@
                 },
                 {
                     label: 'Experiment',
-                    data: [5, 4, 6, 3, 10, 7],
+                    data: [5, 3, 8, 3, 7, 7],
                     backgroundColor: 'rgba(17, 138, 178, 0.2)',
                     borderColor: energeticPlayfulPalette.blue,
                     pointBackgroundColor: energeticPlayfulPalette.blue,
@@ -420,3 +420,4 @@
     </script>
 </body>
 </html>
+
